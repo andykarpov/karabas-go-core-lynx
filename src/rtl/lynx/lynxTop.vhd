@@ -230,6 +230,8 @@ architecture arch of LynxTop is
    signal export_16              : std_logic_vector(15 downto 0);
 -- synthesis translate_on
 
+   signal savestate_number_sm    : integer; -- karabas:
+
 begin
    
    -- CE Generation
@@ -795,6 +797,8 @@ begin
       bus_out_done            => SAVE_out_done
    );   
    
+   savestate_number_sm <= savestate_number; -- karabas:
+
    istatemanager : entity work.statemanager
    generic map
    (
@@ -810,7 +814,7 @@ begin
       rewind_on           => rewind_on,    
       rewind_active       => rewind_active,
                         
-      savestate_number    => savestate_number,
+      savestate_number    => savestate_number_sm, -- karabas: through an integer signal (GHDL: formal range differs)
       save                => save_state,
       load                => load_state,
                        
