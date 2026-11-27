@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 An Atari Lynx core (65C02, Suzy, Mikey, `.lnx` cartridges) for the Karabas Go, Mini and Mini G boards: Xilinx Spartan-6 XC6SLX25, ISE 14.7 (XST).
 
-Status: started 2026-11-27, Ф0 in progress. Docs, in Russian: `docs/PLAN.md` (research, decisions, architecture, phases), `docs/BACKLOG.md`. Follow the phases; record a changed decision in PLAN.md.
+Status: started 2026-11-27. **Ф0 done** (branch `f0-import`, merged into the local master): import, `dpram` inferred, `lynx_machine`, `make lynx-xst` 8856 LUT / 33 RAMB16 / 91 MHz. Next Ф1 (simulation). Docs, in Russian: `docs/PLAN.md` (research, decisions, architecture, phases), `docs/BACKLOG.md`. Follow the phases; record a changed decision in PLAN.md.
 
 Base: [MiSTer-devel/AtariLynx_MiSTer](https://github.com/MiSTer-devel/AtariLynx_MiSTer) (Robert Peip, VHDL-93, GPL-2), 3708e45 (`upstream/SOURCE.txt`). XST reads its VHDL directly (no sv2v). Imported files keep their content; changed lines are marked `-- karabas:`. The core is GPL v2 (`LICENSE`).
 
