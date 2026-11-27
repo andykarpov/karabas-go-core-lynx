@@ -1,7 +1,7 @@
 {
     "id": "lynx",
     "name": "Atari Lynx",
-    "build": "26112701",
+    "build": "26112702",
     "visible": true,
     "type": "fileloader",
     "dir": "atarilynx",
@@ -12,9 +12,19 @@
     "rtc_mode": 0,
     "roms": [],
     "boards": {
+        "go": {
+            "link": 2,
+            "build": "26112702",
+            "bitstream": "karabas_go.bin"
+        },
+        "mini": {
+            "link": 2,
+            "build": "26112702",
+            "bitstream": "karabas_mini.bin"
+        },
         "minig": {
             "link": 2,
-            "build": "26112701",
+            "build": "26112702",
             "bitstream": "karabas_minig.bin"
         }
     },

@@ -92,3 +92,6 @@ RAMB16: ОЗУ 64 КБ (32) + тень регистров. Для платы о�
 
 ### Ф3. Go / Mini, README, релиз
 - `mktops.py`, сборка всех плат, README en / ru, релиз через karabas-go (спросить про публичность).
+
+**Итог Ф3 (2026-11-27, ветка f3-boards), сборка 26112702 всех плат:** верхи Go и Mini — `src/tools/mktops.py` из верха Mini G (как в core-atari7800: Mini — сигма-дельта на AUDIO_L / AUDIO_R, MCU_SCK не на клоковом пине; Go — VGA с V_CLK = clk_65 инверсный, без АЦП, FDC в 0, SDRAM /CS запаян). README en / ru. Map: Mini G 62 % LUT / 82 % слайсов, Mini 62 / 87, Go 53 / 84, 34 RAMB16 + 2 RAMB8, все ограничения выполнены. Go и Mini на плате не запускались. Релиз: репо публичный, `src/lynx.kg` на master, karabas-go `cores.json`.
+
