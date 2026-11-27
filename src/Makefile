@@ -11,7 +11,7 @@ SHELL = /bin/bash
 prj_src = $(shell sed -n 's/^[a-z]* work "\(.*\)"/\1/p' $(1) 2>/dev/null)
 
 PART = xc6slx25-ftg256-2
-BOARDS = minig
+BOARDS = minig go mini
 KG = lynx.kg
 JSON = core.json
 
