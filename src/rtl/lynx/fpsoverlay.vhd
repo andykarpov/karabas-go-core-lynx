@@ -42,6 +42,9 @@ architecture arch of fpsoverlay is
    signal pixel_we_2    : std_logic;    
    
    
+   signal pixel_x_ov : integer range 0 to 2047; -- karabas:
+   signal pixel_y_ov : integer range 0 to 1023; -- karabas:
+
 begin 
    
    process (clk)
@@ -80,11 +83,15 @@ begin
    textchar(4) <= x"10" + FPScountBCD(3 downto 0);
    
    --                                                 BGON    BACK   FRONT   X  Y             clk     ena         x        y      datain dataout         text
-   ioverlayNumbers0 : entity work.overlay generic map ( '0', x"000", x"FFF",  2, 1) port map ( Clk, overlay_on, pixel_x, pixel_y, x"000", overlay_out(0), textchar(0));
-   ioverlayNumbers1 : entity work.overlay generic map ( '0', x"000", x"FFF", 12, 1) port map ( Clk, overlay_on, pixel_x, pixel_y, x"000", overlay_out(1), textchar(1));
-   ioverlayNumbers2 : entity work.overlay generic map ( '0', x"000", x"FFF", 22, 1) port map ( Clk, overlay_on, pixel_x, pixel_y, x"000", overlay_out(2), textchar(2));
-   ioverlayNumbers3 : entity work.overlay generic map ( '0', x"000", x"FFF", 32, 1) port map ( Clk, overlay_on, pixel_x, pixel_y, x"000", overlay_out(3), textchar(3));
-   ioverlayNumbers4 : entity work.overlay generic map ( '0', x"000", x"FFF", 42, 1) port map ( Clk, overlay_on, pixel_x, pixel_y, x"000", overlay_out(4), textchar(4));
+   -- karabas: the overlay ports are 0..2047 / 0..1023: through signals of that range (GHDL rejects the direct port association)
+   pixel_x_ov <= pixel_x;
+   pixel_y_ov <= pixel_y;
+
+   ioverlayNumbers0 : entity work.overlay generic map ( '0', x"000", x"FFF",  2, 1) port map ( Clk, overlay_on, pixel_x_ov, pixel_y_ov, x"000", overlay_out(0), textchar(0));
+   ioverlayNumbers1 : entity work.overlay generic map ( '0', x"000", x"FFF", 12, 1) port map ( Clk, overlay_on, pixel_x_ov, pixel_y_ov, x"000", overlay_out(1), textchar(1));
+   ioverlayNumbers2 : entity work.overlay generic map ( '0', x"000", x"FFF", 22, 1) port map ( Clk, overlay_on, pixel_x_ov, pixel_y_ov, x"000", overlay_out(2), textchar(2));
+   ioverlayNumbers3 : entity work.overlay generic map ( '0', x"000", x"FFF", 32, 1) port map ( Clk, overlay_on, pixel_x_ov, pixel_y_ov, x"000", overlay_out(3), textchar(3));
+   ioverlayNumbers4 : entity work.overlay generic map ( '0', x"000", x"FFF", 42, 1) port map ( Clk, overlay_on, pixel_x_ov, pixel_y_ov, x"000", overlay_out(4), textchar(4));
 
 end architecture;
 
