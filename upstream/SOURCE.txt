@@ -1,0 +1,7 @@
+https://github.com/MiSTer-devel/AtariLynx_MiSTer (Robert Peip, GPL-2)
+commit 3708e45 2026-07-14
+
+src/rtl/lynx/: all rtl/*.vhd of that commit, unchanged in the import commit (later edits marked "-- karabas:").
+Left out: rtl/sdram.sv, rtl/ddram.sv (MiSTer memory controllers), rtl/pll*, rtl/savestate_ui.sv, sys/, the Quartus files.
+upstream/lynx/: the MiSTer top AtariLynx.sv and README.md: a reference, not built.
+3708e457e413aa7a33f8bec8fcd79eba45ce4702

@@ -52,6 +52,16 @@
 - `src/rtl/karabas/lynx_machine.vhd` — `LynxTop` с отключёнными savestates / rewind / читами / FPS / турбо.
 - `src/Makefile`: `make lynx-xst`, `make lynx-report`.
 
+**Итог Ф0 (2026-11-27, ветка f0-import).** Импорт — коммит «Import the AtariLynx_MiSTer RTL (3708e45) unchanged» (что взято — `upstream/SOURCE.txt`). Правка одна: `dpram.vhd` — altsyncram (altera_mf) заменён выводимой двухпортовой памятью (запись-первой на обоих портах, как `NEW_DATA` у altsyncram); неиспользуемый `dpram_dif` убран. Остальной VHDL XST читает как есть (VHDL-93, `textio` только под `translate_off`).
+
+`src/rtl/karabas/lynx_machine.vhd` — `LynxTop` с константами на входах savestates, rewind, читов, FPS, турбо, перемотки, ComLynx. Регистры savestate (`eReg_SS`) без загрузки состояния держат значение по умолчанию — XST сводит их к константам (Xst:1293), это и есть поведение MiSTer без savestate. `cd src && make lynx-xst lynx-report`, ~3 мин, xc6slx25-2, `-iobuf NO`:
+
+| Сборка | LUT | FF | RAMB16 | DSP48 | XST, МГц |
+|---|---|---|---|---|---|
+| `lynx_machine` | 8 856 (58 %) | 4 009 | 33 | 3 | 91 |
+
+RAMB16: ОЗУ 64 КБ (32) + тень регистров. Для платы остаётся ~19 RAMB16 (OSD, MCU, звук) — кадр в SRAM, как решено. Следующая — Ф1 (симуляция).
+
 ### Ф1. Симуляция
 - GHDL или Verilator (через GHDL-синтез / свой C++ стенд): прогон boot ROM-заменителя или BS93-программы без boot ROM, кадр в PNG.
 - Свои тестовые программы (cc65 / свой ассемблер), проверка кадра и звука.
