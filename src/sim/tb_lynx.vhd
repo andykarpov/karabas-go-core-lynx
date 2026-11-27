@@ -35,7 +35,8 @@ architecture sim of tb_lynx is
    signal bios_wraddr   : std_logic_vector(8 downto 0) := (others => '0');
    signal bios_wrdata   : std_logic_vector(7 downto 0) := (others => '0');
    signal bios_wr       : std_logic := '0';
-   signal pixel_addr    : integer range 0 to 16319;
+   signal pixel_addr_v  : std_logic_vector(13 downto 0);
+   signal pixel_addr    : integer range 0 to 16383;
    signal pixel_data    : std_logic_vector(11 downto 0);
    signal pixel_we      : std_logic;
    signal audio_l       : std_logic_vector(15 downto 0);
@@ -71,11 +72,13 @@ begin
       rom_addr => rom_addr, rom_byte => rom_byte, rom_req => rom_req, rom_ack => rom_ack,
       romsize => romsize, romwrite_data => romwrite_data, romwrite_addr => romwrite_addr, romwrite_wren => romwrite_wren,
       bios_wraddr => bios_wraddr, bios_wrdata => bios_wrdata, bios_wr => bios_wr,
-      pixel_addr => pixel_addr, pixel_data => pixel_data, pixel_we => pixel_we,
+      pixel_addr => pixel_addr_v, pixel_data => pixel_data, pixel_we => pixel_we,
       audio_l => audio_l, audio_r => audio_r,
       joy_up => '0', joy_down => '0', joy_left => '0', joy_right => '0',
       key_a => '0', key_b => '0', option1 => '0', option2 => '0', key_pause => '0'
    );
+
+   pixel_addr <= to_integer(unsigned(pixel_addr_v));
 
    -- loader: the boot ROM (optional), then the file as 16-bit words, one every 4 clocks
    process
