@@ -4,6 +4,7 @@
 -- the boot ROM loading are in the board top.
 library ieee;
 use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity lynx_machine is
    port
@@ -31,7 +32,7 @@ entity lynx_machine is
       bios_wr        : in  std_logic;
 
       -- video: 160 x 102 pixels, RGB444, address = y * 160 + x
-      pixel_addr     : out integer range 0 to 16319;
+      pixel_addr     : out std_logic_vector(13 downto 0);
       pixel_data     : out std_logic_vector(11 downto 0);
       pixel_we       : out std_logic;
 
@@ -52,7 +53,10 @@ entity lynx_machine is
 end entity;
 
 architecture arch of lynx_machine is
+   signal pixel_addr_i : integer range 0 to 16319;
 begin
+
+   pixel_addr <= std_logic_vector(to_unsigned(pixel_addr_i, 14));
 
    ilynx : entity work.LynxTop
    port map
@@ -75,7 +79,7 @@ begin
       bios_wrdata           => bios_wrdata,
       bios_wr               => bios_wr,
 
-      pixel_out_addr        => pixel_addr,
+      pixel_out_addr        => pixel_addr_i,
       pixel_out_data        => pixel_data,
       pixel_out_we          => pixel_we,
 

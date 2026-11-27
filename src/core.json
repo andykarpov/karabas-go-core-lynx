@@ -1,0 +1,45 @@
+{
+    "id": "lynx",
+    "name": "Atari Lynx",
+    "build": "26112701",
+    "visible": true,
+    "type": "fileloader",
+    "dir": "atarilynx",
+    "filename": "",
+    "extensions": ".lnx,.o,.lyx",
+    "order": 32,
+    "eeprom_bank": 255,
+    "rtc_mode": 0,
+    "roms": [],
+    "boards": {
+        "minig": {
+            "link": 2,
+            "build": "26112701",
+            "bitstream": "karabas_minig.bin"
+        }
+    },
+    "osd": [
+        {
+            "type": "S",
+            "name": "Rotate",
+            "options": [
+                "Off",
+                "90",
+                "270"
+            ],
+            "default": 0
+        },
+        {
+            "type": "FL",
+            "name": "Boot ROM",
+            "slot": 0,
+            "extensions": ".img,.rom,.bin",
+            "dir": "/atarilynx/bios"
+        },
+        {
+            "type": "T",
+            "name": "Reset",
+            "hotkey": "F12"
+        }
+    ]
+}

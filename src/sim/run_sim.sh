@@ -13,6 +13,7 @@ for t in tests/*.asm; do
 		(cd tests && dasm $n.asm -f3 -o../build/$n.o -l../build/$n.lst > ../build/dasm_$n.log) || { cat build/dasm_$n.log; exit 1; }
 	fi
 done
+if [ ! -f build/carttest.lyx ] || [ tests/mkcart.py -nt build/carttest.lyx ]; then python3 -I tests/mkcart.py build/carttest.lyx; fi
 [ "$1" = --tests-only ] && exit 0
 SRC="dpram_sim.vhd $(sed -n 's/^vhdl work "\(.*\)"/..\/\1/p' ../lynx.prj | grep -v /dpram.vhd)"
 V=build/synth/lynx_machine.v

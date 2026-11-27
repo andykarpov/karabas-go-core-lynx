@@ -14,13 +14,13 @@ def fail(msg):
     sys.exit(1)
 
 t = sys.argv[1]
-if t == 'bars':
-    p = ppm('build/bars_3.ppm')
+if t in ('bars', 'cart'):
+    p = ppm(f'build/{t}_3.ppm')
     for y in range(102):
         for x in range(160):
             i = x // 10
             if p(x, y) != (i * 17, i * 17, (15 - i) * 17):
-                fail(f'bars: pixel {x},{y} = {p(x, y)}, bar {i}')
+                fail(f'{t}: pixel {x},{y} = {p(x, y)}, bar {i}')
 elif t == 'sprite':
     p = ppm('build/sprite_1.ppm')
     for y in range(102):
