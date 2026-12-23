@@ -23,7 +23,7 @@ Pieces from our cores: `../karabas-go-core-atari7800` (1024 x 768 glue, cartridg
 - `src/rtl/karabas/`: `lynx_machine.vhd` (LynxTop with savestates / rewind / cheats / fps overlay / turbo tied off).
 - Board glue `src/rtl/karabas/`: `lynx_sdram.v`, `lynx_loader.v`, `lynx_fb.v`, `lynx_kbd.v`, `i2s_transceiver.vhd`; top `src/rtl/karabas_minig_top.v`. Clocks: DCM_SP clk_m 64 MHz (50 * 32 / 25), its CLK0 into the PLL (65 / 325 video); clk_m and clk_65 are TIG.
 - `src/Makefile`: `make` (all boards) / `make minig` (bitstream + `lynx.kg`), `minig-report`; `make lynx-xst`, `make lynx-report` (the machine alone, `-iobuf NO`). `src/tools/mkprj.sh` makes `karabas_minig.prj`, `src/tools/mktops.py` the Go / Mini tops, ucf timing parts, prj / xst / ut.
-- Test files for the SD: `~/Downloads/karabas-sd-lynx` (own tests, the user's lynxboot.img and games: local only).
+- Test files for the SD: `~/Documents/Projects/Retrocomp/ZX-Spectrum/karabas-files/karabas-sd-lynx` (own tests, the user's lynxboot.img and games: local only).
 - `src/sim/`: `run_sim.sh FILE [opts]` (ghdl --synth of the lynx.prj VHDL with `dpram_sim.vhd` -> Verilator + `sim_lynx.cpp`, options there), `run_checks.sh` + `check.py` (the quick checks), `run_ghdl.sh` (slow event GHDL cross-check, `tb_lynx.vhd`), `tests/*.asm` own BS93 programs (dasm, `lynx.h.asm`: registers, `bs93` header macro, `lynx_init` = the display set-up of the boot ROM). BS93 files run without the boot ROM (the core copies them to RAM and starts there).
 - `upstream/lynx/`: the MiSTer top `AtariLynx.sv`, README: reference only.
 
@@ -31,7 +31,7 @@ Pieces from our cores: `../karabas-go-core-atari7800` (1024 x 768 glue, cartridg
 
 The rules of the other karabas-go cores apply: one clock with enables (no gated / derived clocks), standard video timing with syncs always present, `FT_CLK_OUT` about 8 MHz on Mini / Mini G, Go `FDC_*` outputs 0 when unused, Mini / Mini G drive T3 (`FLASH_CS_N`), OSD switch index = item position unless `"index"`, an OSD value shows 10 characters at most, FL slots 0..7 only, Verilog-2001 / VHDL-93 for XST, imported code marked `karabas:`, F12 = reset.
 
-- No game ROMs and no Lynx boot ROM in the repo or the `.kg`; free test ROMs (homebrew) only if their licence allows, else locally in `~/Downloads/karabas-sd-lynx`.
+- No game ROMs and no Lynx boot ROM in the repo or the `.kg`; free test ROMs (homebrew) only if their licence allows, else locally in `~/Documents/Projects/Retrocomp/ZX-Spectrum/karabas-files/karabas-sd-lynx`.
 - `karabas-go-modules` is shared with other sessions: change it only in a git worktree, PR there, then move the submodule.
 - Tests run in seconds; simulations of minutes only after asking. Start builds / sims with `job run "<name>" -- <cmd>`.
 - Before a step that needs the board or the HDMI capture, tell the user; capture frames only after a yes; ask before a firmware flash.
